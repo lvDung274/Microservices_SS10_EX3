@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: Inventory-service
+
+  # database riêng: pharmacy-service đã tự trừ kho của nó, dùng chung bảng sẽ bị trừ 2 lần
+  datasource:
+    url: jdbc:postgresql://localhost:5432/inventory_service_db
+    username: postgres
+    password: 123456
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      # các instance cùng group chia nhau partition: mỗi partition chỉ 1 consumer đọc
+      group-id: inventory-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # bọc ngoài để message sai định dạng không làm consumer lặp lỗi mãi
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        "[spring.deserializer.value.delegate.class]": org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        "[spring.json.type.mapping]": orderEvent:com.example.inventoryservice.events.OrderEvent
+        "[spring.json.trusted.packages]": com.example.inventoryservice.events
+    listener:
+      # commit offset sau khi transaction DB đã xong
+      ack-mode: record
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

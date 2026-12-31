@@ -3,7 +3,8 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/BTVNSS10.iml" filepath="$PROJECT_DIR$/.idea/BTVNSS10.iml" />
-      <module fileurl="file://$PROJECT_DIR$/notice-service/notice-service.iml" filepath="$PROJECT_DIR$/notice-service/notice-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Inventory-service/Inventory-service.iml" filepath="$PROJECT_DIR$/Inventory-service/Inventory-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/notice-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/notice-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/pharmacy-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/pharmacy-service.main.iml" />
     </modules>
   </component>
